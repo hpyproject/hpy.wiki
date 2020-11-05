@@ -32,16 +32,19 @@ our documentation, so we need to improve our documentation.
 
 **ACTION: Documentation -- more user orientated.**
 
-  * Zero overhead on CPython.
-  * 2x faster on PyPy and Graal.
-  * Why we are doing this.
-  * Examples of problems.
-  * How to port your C extension.
-      * Link to proof of concept.
-      * Make sure we test examples.
-  * Example of how to port your C extension.
-      * Philosophy of HPy.
-      * Web site.
+* Zero overhead on CPython.
+* 2x faster on PyPy and Graal.
+* Why we are doing this.
+* Examples of problems.
+* How to port your C extension.
+
+    * Link to proof of concept.
+    * Make sure we test examples.
+
+* Example of how to port your C extension.
+
+    * Philosophy of HPy.
+    * Web site.
 
 
 HPy releases
@@ -52,7 +55,7 @@ to be able to point to the version of HPy this PyPy release is compatible
 with and some good documentation explaining HPy (see above).
 
 **ACTION: At least version and tag HPy in the repository. Look at doing a PyPI
-  release before the next PyPy release.**
+release before the next PyPy release.**
 
 
 Debug mode
@@ -77,7 +80,7 @@ probably for no good reason.
 **ACTION: Antonio is working on microbenchmarks.**
 
 **ACTION: Investigate slow method calls on types and fix -- possibly it's
-          related to types being on the heap?.**
+related to types being on the heap?.**
 
 
 Packaging
@@ -89,17 +92,17 @@ HPy and try it out.
 Better packaging would help people try things out and engage with HPy.
 
 **ACTION: Talk to Pierre Augier a bit more and get feedback and see if he is
-          interested in being more involved.**
+interested in being more involved.**
 
 Package structure -- can we organize it in a less confusing way?
 
-  * universal/src contains .h files
-  * devel is too nested / confusing inside
-  * devel/src/runtime/ctx is actually cpython only
-  * Should runtime/ctx files be reimplemented to use only HPy methods or should
-    they move somewhere else.
-  * We should split out 1) what is cpython only, 2) what is universal only,
-    3) common header files, 4) shared runtime.
+* universal/src contains .h files
+* devel is too nested / confusing inside
+* devel/src/runtime/ctx is actually cpython only
+* Should runtime/ctx files be reimplemented to use only HPy methods or should
+  they move somewhere else.
+* We should split out 1) what is cpython only, 2) what is universal only,
+  3) common header files, 4) shared runtime.
 
 **ACTION: Document how to build your own HPy universal.**
 
@@ -115,22 +118,22 @@ Florian raised the issue that this is problematic for GraalPython because
 a handle may exist for longer than the pointer needs to. This is potentially
 an issue for other implementations too.
 
-  * This requires returning a pinned pointer, and it isn't alway obvious
-    when this pointer is no longer used.
+* This requires returning a pinned pointer, and it isn't alway obvious
+  when this pointer is no longer used.
 
-  * This can be overcome using HPy_Cast(ctx, HPy_Dup(ctx, h)), but it isn't
-    obvious that one should do this.
+* This can be overcome using HPy_Cast(ctx, HPy_Dup(ctx, h)), but it isn't
+  obvious that one should do this.
 
-  * On HPy_Cast on CPython threads will see updates. On Graal this won't
-    happen. What happens on PyPy?
+* On HPy_Cast on CPython threads will see updates. On Graal this won't
+  happen. What happens on PyPy?
 
-  * In DEBUG mode we should copy the memory so it behaves more like on Graal.
+* In DEBUG mode we should copy the memory so it behaves more like on Graal.
 
-  * There is already an issue for using HPy_Cast on GitHub around the difference
-    between types with PyObject_Head and those without.
+* There is already an issue for using HPy_Cast on GitHub around the difference
+  between types with PyObject_Head and those without.
 
 **ACTION: Update the existing GitHub issue with the discussion from this call
-          or create a new issue.**
+or create a new issue.**
 
 
 Add tests against other Pythons to the HPy CI builds
@@ -154,17 +157,24 @@ places. On certain platforms this will possibly fail. It will be a bit painful
 to fix, and its unclear if the problem can be solved for the C API.
 
 **ACTION: Ask George (who filed the PR -- #23) is this is a genuine problem
-          for Rust when calling Python C extensions, or whether it is more
-          a theoretical issue. If it's a genuine issue, it would be good
-          to understand the issue better.**
+for Rust when calling Python C extensions, or whether it is more
+a theoretical issue. If it's a genuine issue, it would be good
+to understand the issue better.**
 
 
-ACTION:
+Implementing a new hpy.universal
+--------------------------------
 
-  * Autogen should be more officially documented and usable from other
-    Python implementations (Graal, PyPy, Rust).
-  * Document how to do this.
-  * Add tests that it works.
+Each Python implementation needs to create it's own `hpy.univeral`
+implementation. `hpy.tools.autogen` is intended to help with this but
+currently it's undocumented and a bit difficult to use.
+
+Autogen should be more officially documented and usable from other
+Python implementations (Graal, PyPy, Rust).
+
+**ACTION: Document how to use autogen.**
+
+**ACTION: Add tests that it autogen works.**
 
 
 Put dev call meeting notes in GitHub wiki
