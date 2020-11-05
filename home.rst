@@ -1,5 +1,6 @@
+######################
 HPy discussion minutes
-======================
+######################
 
 **Note:** This wiki is NOT for documenting HPy. HPy documentation is maintained
 in the `HPy repo <https://github.com/hpyproject/hpy/>`_
