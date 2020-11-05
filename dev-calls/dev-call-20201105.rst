@@ -37,12 +37,9 @@ our documentation, so we need to improve our documentation.
 * Why we are doing this.
 * Examples of problems.
 * How to port your C extension.
-
     * Link to proof of concept.
     * Make sure we test examples.
-
 * Example of how to port your C extension.
-
     * Philosophy of HPy.
     * Web site.
 
