@@ -1,4 +1,4 @@
-HPy discussion minutes 
+HPy discussion minutes
 ======================
 
 ::
@@ -9,4 +9,15 @@ HPy discussion minutes
 Contents
 --------
 
-[Monthly Dev Call Notes](dev-calls/index)
+* [Monthly Dev Call Notes](./dev-calls/index.rst)
+
+
+Contributing to the wiki
+------------------------
+
+You can edit this wiki by cloning the git repository::
+
+  $ git clone git@github.com:hpyproject/hpy.wiki.git hpy-wiki
+
+And then committing changes as usual. Please use Restructured Text as your
+wiki format.
