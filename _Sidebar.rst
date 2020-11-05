@@ -1,3 +1,3 @@
-`Home <./home.rst>`_
+`Home <./home>`_
 
-`Dev Call Minutes <./dev-calls/dev-calls.rst>`_
+`Dev Call Minutes <./dev-calls/dev-calls>`_
