@@ -9,7 +9,7 @@ This wiki is for minutes of discussions.
 Contents
 --------
 
-* `Monthly Dev Call Notes <./dev-calls/dev-calls.rest>`_
+* `Monthly Dev Call Notes <./dev-calls/dev-calls.rst>`_
 
 Contributing to this wiki
 -------------------------
