@@ -1,2 +1,2 @@
 `Home <./index.rst>`_
-`Dev Call Minutes <./dev-calls/index.rest>`_
+`Dev Call Minutes <./dev-calls/index.rst>`_
