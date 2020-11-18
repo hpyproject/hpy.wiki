@@ -27,6 +27,15 @@ for a short time.
 Don't steal references
 ======================
 
+A function `steals a reference` to a Python object `obj` when it takes over
+the responsibility of freeing the reference from the caller.
+
+This is less of a problem than `borrowed references`, since the function
+stealing there reference can free the reference itself before returning, but it
+makes it hard to write correct code. Instead of being able to easily check where
+references are freed by reading the C code, one must also remember the
+long list of API functions that steal a reference.
+
 Don't expose reference counting as part of the API
 ==================================================
 
