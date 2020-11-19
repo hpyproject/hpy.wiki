@@ -103,8 +103,53 @@ avoid the fixed global state.
 Expose Python (the language), not a specific Python implementation version
 ==========================================================================
 
+Ideally we'd like to expose the semantics of the Python language and avoid
+exposing implementation details where we can.
+
+For example, the Python code `a["x"]` looks up item `"x"` on object `a`.
+The code and high-level semantics are the same regardless of whether `a` is
+a list, or a dictionary, or a user defined class.
+
+We'd like the C API to reflect this and provide only one set of methods for
+accessing items in `a` regardless of the type of `a`. So, ideally the new
+API would implement only `Py_GetItem` and not `PyDict_GetItem` or
+`PyList_GetItem`.
+
+Note::
+
+  This is not intended as an excuse to rewrite the C API, only as a guide
+  when making design choices. Any new API should remain familiar to users
+  of the existing API.
+
 Expose constructs generally useful in C
 =======================================
 
+The C API should be an interface between the C language and the Python language.
+Its interfaces should consume and return values with common native C types
+such as `int`, `char *`, `double`.
+
+We should avoid exposing C structs that are specific to a particular Python
+implementation.
+
+For example, `Py_GetItem_i(obj, i)` that looks up C `long` on a reference to
+a Python object is a good API function because it provides Python language
+semantics via a generic C interface.
+
+In contrast, `Py_Type` returns a `PyTypeObject` which is less good because it
+is an complex structure defined by a particular Python implementation version.
+A better `Py_Type` would return an ordinary reference to the object's type
+(i.e. a `PyObject *` in the existing C API and a more opaque reference in the
+new API).
+
 Provide an explicit execution context
 =====================================
+
+C extension code implicitly executes inside a particular interpreter. Explicitly
+providing this context to API functions and C extension methods will allow C
+code to access the correct interpreter without having to maintain static
+global state.
+
+For example, if the context were passed as `ctx` then the constants such as
+`None` or `ValueError` might be retrieved with `ctx->None` or `ctx->ValueError`
+and the C extension could be sure it had the correct instances for the
+interpreter it is executing under.
