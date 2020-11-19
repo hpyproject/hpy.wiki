@@ -5,8 +5,8 @@ What Needs to Change and Why
 This document presents further details on the changes envisioned in
 `Taking the C API to the Next Level <./c-api-next-level-manifesto>`_.
 
-Don't return borrowed references
-================================
+Not return borrowed references
+==============================
 
 A function returns a `borrowed reference` to a Python object `obj` if instead
 of returning a new reference to `obj`, it loans the caller an existing
@@ -24,8 +24,8 @@ calling `PyTuple_GetItem(obj_t, 0)` would require creating a new reference
 that could never be freed even though the caller would likely only require it
 for a short time.
 
-Don't steal references
-======================
+Not steal references
+====================
 
 A function `steals a reference` to a Python object `obj` when it takes over
 the responsibility of freeing the reference from the caller.
@@ -43,17 +43,32 @@ also remember the long list of API functions that steal a reference. For
 example, `PyList_SetItem` steals a reference, but `PyList_Insert` and
 `PyList_Append` do not.
 
-Don't expose reference counting as part of the API
-==================================================
+Not expose reference counting as part of the API
+================================================
 
-Don't rely on pointers for object identity
-==========================================
+The current API exposes reference counting via `Py_INCREF` and `Py_DECREF`.
+Implementing the semantics of this API requires maintaining a counter for
+each object -- i.e. emulating reference counting.
 
-Don't expose the memory layout of Python objects as part of the API
-===================================================================
+It also requires references to be long-lived -- a reference must be valid
+for as long as the reference count is non-zero (i.e. for the object's entire
+lifetime).
 
-Don't expose static types
-=========================
+It would be better to use an interface that allowed the caller of the API
+to explicitly communicate its own requirements via
+`obj = Py_I_Need_A_New_Reference(...)` and
+`Py_I_Am_Done_With_This_Reference(obj)` API functions. These would allow for
+shorter lived references that can be freed as soon as an individual caller
+is done with them.
+
+Not rely on pointers for object identity
+========================================
+
+Not expose the memory layout of Python objects as part of the API
+=================================================================
+
+Not expose static types
+=======================
 
 Expose Python (the language), not a specific Python implementation version
 ==========================================================================
