@@ -30,11 +30,18 @@ Don't steal references
 A function `steals a reference` to a Python object `obj` when it takes over
 the responsibility of freeing the reference from the caller.
 
-This is less of a problem than `borrowed references`, since the function
-stealing there reference can free the reference itself before returning, but it
-makes it hard to write correct code. Instead of being able to easily check where
-references are freed by reading the C code, one must also remember the
-long list of API functions that steal a reference.
+This exposes the lifetime of the stolen reference as part of the API.
+
+For example, `PyList_SetItem` steals the reference to the item passed to it.
+The caller might then continue to use the reference (even though they shouldn't)
+and rely on the reference continuing to be valid for as long as the list
+exists.
+
+Stolen references also make it harder to write correct code. Instead of being
+able to easily check where references are freed by reading the C code, one must
+also remember the long list of API functions that steal a reference. For
+example, `PyList_SetItem` steals a reference, but `PyList_Insert` and
+`PyList_Append` do not.
 
 Don't expose reference counting as part of the API
 ==================================================
