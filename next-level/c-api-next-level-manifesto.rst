@@ -14,6 +14,9 @@ The existing C API exposes many details of how Python was implemented.
 This prevents both the evolution of the current Python implementation and the
 successful creation of new implementations.
 
+In particular, the existing C API exposes the implementation of a Python
+*objects* rather than the *semantics of a Python object*.
+
 In order to avoid exposing the details of the Python implementation, the
 next level API should:
 
