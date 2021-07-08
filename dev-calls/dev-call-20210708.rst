@@ -21,8 +21,9 @@ HPy 0.0.2
 ---------
 
 * The HPy version in the 0.0.2 branch is feature complete.
-* The default ABI will be changed to universal (so that modules built
-  work across different Python interpreters by default).
+* The default ABI will be changed to universal on implementations other than
+  CPython (so that building HPy extensions builds using the best ABI for the
+  Python interpreter it is being built on by default).
 * We would like to avoid having "pip install hpy" attempt to upgrade
   HPy on PyPy (or GraalPython).
 * GraalPython already includes up to date 0.0.2 support and GraalPython 21.2
