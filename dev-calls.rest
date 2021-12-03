@@ -2,6 +2,7 @@
 Monthly Dev Call Minutes
 ########################
 
+* `2 December 2021 <./dev-call-20211202>`_
 * `4 November 2021 <./Dev-Call:-4-November-2021>`_
 * `7 October 2021 <./Dev-Call:-7-October-2021>`_
 * `2 September 2021 <./dev-call-20210902>`_
