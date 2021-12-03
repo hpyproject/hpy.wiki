@@ -66,8 +66,6 @@ Other recent HPy developments
 What people are working on next
 -------------------------------
 
-* Florian is planning to work on adding HPy support to Cython.
+* Florian is continuing work on Cython/HPy.
 * Florian will create a micro benchmark for HPyField.
-* Ronan is planning to work more on the numpy port once HPyField is
-  ready.
-* Stepan is working on migrating psutil to HPy.
+* Someone of the Graal team will probably help to make progress with Numpy.
