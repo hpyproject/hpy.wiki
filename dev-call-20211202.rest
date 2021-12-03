@@ -22,6 +22,7 @@ Numpy progress
 * Ronan changed his mind on the discussed *callback approach* (discussed in the
   previous HPy dev call); he thinks its not feasible for Numpy.
 * Matti suggested to go the way via PyBind11 (probably less effort).
+* Issue for further discussion: https://github.com/hpyproject/hpy/issues/268
 
 
 Plans for HPy 0.0.4
@@ -69,3 +70,4 @@ What people are working on next
 * Florian is continuing work on Cython/HPy.
 * Florian will create a micro benchmark for HPyField.
 * Someone of the Graal team will probably help to make progress with Numpy.
+* Stepan will finish PRs in progress/review.
