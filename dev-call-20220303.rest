@@ -17,10 +17,14 @@ Agenda
 * NumPy Progress and Plans
     * Metaclasses support for heap types in CPython.
     * Extend other builtin types with pure HPy types (e.g. dtype meta inherits `PyType_Type`, numpy scalars inherit Python builtins) for pure HPy universal mode.
+    * Create binary that can run the e.g. all of the code in a [NumPy Game of Life](https://github.com/rougier/numpy-tutorial/blob/master/scripts/game-of-life-numpy.py)
 * `HPyErr_FromFormat` and friends: https://github.com/hpyproject/hpy/issues/274
     * Not super-important but if we want the MPL port to look polished and finalized, we'll need to deal with those.
 * Misc
     * Make final decision on "Should HPy_Close silently ignore HPy_NULL" https://github.com/hpyproject/hpy/issues/297
-    * CPython 3.10 comatibility https://github.com/hpyproject/hpy/issues/292
+    * CPython 3.10 compatibility https://github.com/hpyproject/hpy/issues/292
     * Should we take over and finish the PEP 518 support PR https://github.com/hpyproject/hpy/pull/287
     * Py_BEGIN_ALLOW_THREADS/Py_END_ALLOW_THREADS: https://github.com/hpyproject/hpy/pull/276
+    * Provide a HPyModuleFinder and HPyModuleLoader for some QoL for people trying out our HPy ports
+* Next release?
+    * matplotlib-hpy port HPy extensions and publication of the port?
