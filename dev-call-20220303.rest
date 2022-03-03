@@ -48,10 +48,11 @@ Numpy Progress
 * Stepan started to migrate `dtype`
 * Main problem: HPy does not support meta types and CPython does also not support it for heap types.
 * There is a CPython issue for meta type support for heap types (10y old). It was recently brought up again.
-* We could ask Victor to work on it. Chances should be good since we now have concrete use cases.
-* Possible alternative solution: `HPyType_FromSpec` could also create a static type.
+* We could ask if Victor could help us with this. Chances should be good since we now have concrete use cases.
+* Possible alternative solution: `HPyType_FromSpec` could also create a static type (but it will leak the struct)
 * For upstream changes, we would need backport to 3.8
 * Further problem: pure inheriting from built-in types
+  * We need to align the artificial struct that contains PyObject/the builtin struct + the HPy struct, this is now done using "union hack", but that is not going to scale for all builtins(?), alternative: there is some POSIX API for getting memory alignment
 
 
 Misc
