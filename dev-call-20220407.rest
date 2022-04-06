@@ -21,7 +21,7 @@ Agenda
 * NumPy Progress and Plans
     * NpyIter
     * UFunc
-    * [Wiki with some migration notes](https://github.com/hpyproject/hpy/wiki/Numpy-HPy-migration-notes:-blockers-and-concerns)
+    * Wiki with some migration notes: https://github.com/hpyproject/hpy/wiki/Numpy-HPy-migration-notes:-blockers-and-concerns
 * Open HPy PRs
     * Capsule PR: https://github.com/hpyproject/hpy/pull/308
     * exact type check: https://github.com/hpyproject/hpy/pull/309
