@@ -74,6 +74,9 @@ Misc
 
 Preliminary Benchmark Results for Kiwi (enaml_bench) and Matplotlib (mpl-bench basic benchmark)
 -------------------------
-![matplotlib-benchmark](https://user-images.githubusercontent.com/46235/162434022-941600ad-1950-4599-9386-824b3ade654c.png)
-![kiwi-benchmark](https://user-images.githubusercontent.com/46235/162434040-b08f24b7-1f17-4061-a8f4-92fd4a72b07b.png)
 
+.. image:: https://user-images.githubusercontent.com/46235/162434022-941600ad-1950-4599-9386-824b3ade654c.png
+   :alt: Matplotlib benchmark
+
+.. image:: https://user-images.githubusercontent.com/46235/162434040-b08f24b7-1f17-4061-a8f4-92fd4a72b07b.png
+   :alt: Kiwi benchmark
