@@ -33,8 +33,10 @@ HPy Release 0.0.4
 * HPy release 0.0.4: no objections; just do it.
 * PyPy also started to integrate HPy 0.0.4 already.
 * GraalPython is almost ready. Next official release will be in July but we provide snapshot builds for experimenting.
-* We ignored (for now) that `HPyGlobals` should be able to be shared between multiple (sub-)interpreters.
-* Reason: The GraalPython team migrated MPL and Kiwisolver to HPy and wants to make those public.
+* We will ignore (for now) that `HPyGlobals` cannot be shared between multiple incompatible (sub-)interpreters
+  * Implementations can choose to allow sharing of `HPyGlobals`. For example, in CPython we should make an indirection through interpreter state to support multiple CPython subintepreters within one process.
+  * The approach to sharing between multiple Python implementations: the contract would be to (atomically) write the address of `HPyGlobal` as its value. The address is then used by the implementations as a token/identifier for given global.
+* Reason (for the release): The GraalPython team migrated MPL and Kiwisolver to HPy and wants to make those public.
 
 Autogen: separate API and ABI (context)
 -----------------------------
