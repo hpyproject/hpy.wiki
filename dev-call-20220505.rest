@@ -38,6 +38,7 @@ Misc
 Numpy Progress
 --------------
 * Biggest blocker on CPython: metaclasses for heap types
+    * https://github.com/hpyproject/hpy/issues/296
     * Simon just asked Victor (via email) to upstream that.
     * We could implement a workaround by creating the heap type and immediately
       after the return of `PyType_FromSpecWithBases` we allocate the struct
