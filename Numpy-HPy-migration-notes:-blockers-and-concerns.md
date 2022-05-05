@@ -13,3 +13,4 @@
   * generate additional struct that holds both the handle and the struct and helper methods for it, e.g., `typedef struct { HPy handle; PyArrayObject *data; } HPyArray;`
   * generate additional struct to wrap just the handle to "attach" type information to it + generate conversion helpers
   * depending on whether we see similar patters in other packages, this could be just infrastructure in numpy port codebase or provided by HPy
+  * alternatively: always pass two arguments for everything, e.g.: `foo(HPyContext *ctx, HPy h_arr, PyArrayObject *arr)`, where `arr` can be `NULL` and the callee will be responsible to lazily initialize it before using it, we can have some convenience macros for that
