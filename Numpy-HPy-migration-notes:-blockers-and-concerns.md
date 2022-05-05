@@ -1,5 +1,5 @@
 * numpy uses the `METH_FASTCALL | METH_KEYWORDS` convention and has its own argument parser for that
-* metaclass support for heap types is missing in CPython
+* metaclass support for heap types is missing in CPython [GitHub issue for this](https://github.com/hpyproject/hpy/issues/296)
 * `tp_vectorcall` is not supposed to be used for heap types
 * numpy accesses `tp_` slots directly. Edit: not an issue since numpy is moving away from that.
   * [to compare them](https://github.com/hpyproject/numpy-hpy/blob/hpy/numpy/core/src/common/binop_override.h#L179) (We could provide `bool HPyType_CheckSlot(HPyContext*, HPy, HPyDef expected)`)
