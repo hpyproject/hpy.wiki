@@ -26,6 +26,7 @@ Misc
 ----
 * Helper archive distribution
 * Come up with a policy for which CPython version we are going to support
+  * conclusion was that we can drop 3.6, 3.7 now, in the future we may follow numpy approach to this
 * Antonio was interested in the way how GraalPython implements NaN-tagging of 
   HPy handles. GraalPython uses that to box 32-bit integers and doubles mainly
   to avoid upcalls into the Java runtimes since they turn out to be expensive
