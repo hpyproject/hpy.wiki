@@ -37,8 +37,8 @@ Misc
 
 Numpy Progress
 --------------
-* Biggest blocker on CPython: metaclasses for heap types; let's ask Victor to
-  include it. Simon just asked Victor (via email) to upstream that.
+* Biggest blocker on CPython: metaclasses for heap types
+    * Simon just asked Victor (via email) to upstream that.
     * We could implement a workaround by creating the heap type and immediately
       after the return of `PyType_FromSpecWithBases` we allocate the struct
       with the right size and memcpy-ing into it.
@@ -57,13 +57,7 @@ Numpy Progress
 * Numpy also uses slots for _type checks_
     * Matti says: Numpy will remove the type check via slot comparison in
       future versions.
-* The GraalPython team has made a lot of changes to HPy to make the Numpy port
-  work. We will publish the branch but a lot of that changes are more hacks
-  (just to make progress) and need a proper soultion. For example:
-    * `HPyDict_GetItem`: returns a new handle (and not a borrowed one as in
-      CPython). But the actualy problem was that it ignores the current
-      exception context. So, the proper solution is to use `HPy_GetItem` and
-      have a way t 
+* The GraalPython team has made a lot of changes to HPy to make the Numpy port work. We will publish the branch but a lot of that changes are more hacks (just to make progress) and need a proper soultion. For example: `HPyDict_GetItem`: returns a new handle (and not a borrowed one as in CPython). But the actualy problem was that it ignores the current exception context. So, the proper solution is to use `HPy_GetItem` and have a way t 
 
 Cython
 -----------------------------
