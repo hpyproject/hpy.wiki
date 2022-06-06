@@ -13,7 +13,7 @@ HPy 0.0.4 Release
   https://hpyproject.org/blog/posts/2022/06/hpy-0.0.4-third-public-release/
 * Unfortunately, the bdist wheel build didn't trigger on GitHub. Florian is
   unsure about the reason but will change the trigger event to 
-  _release published_. Right now, we use _release created_ but that should also
+  *release published*. Right now, we use *release created* but that should also
   have triggered a build at some point but the GH actions history doesn't
   show anything.
 * Testing of bdist builds is a bit cumbersome because there is already an HPy
