@@ -1,6 +1,6 @@
-##########################
+#####################
 Dev Call: 2 June 2022
-##########################
+#####################
 
 Present
 -------
@@ -48,7 +48,7 @@ Numpy Progress
   CPython master. However, this will only be available in the next release.
   A backport to Python 3.11 seems to be planned but still not done.
 * In the meantime, we can use the pybind11 hack and ship with HPy.
-* Plan for Numpy chnages: The Graalpython team eventually wants to upstream
+* Plan for Numpy changes: The Graalpython team eventually wants to upstream
   the changes to HPy (required for Numpy). They will start to push the changes
   as they are (unpolished and not ready for merge) for discussion. After that,
   it is possible to polish and merge smaller pieces.
