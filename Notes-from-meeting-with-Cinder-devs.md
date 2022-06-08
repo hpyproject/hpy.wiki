@@ -3,9 +3,9 @@ Suggested new API: `HPy_ssize_t HPyUnicode_CopyUTF8ToBuffer(ctx, buffer, start, 
 
 ***
 
-Iterating things effectively:
-- iterating a dictionary (PyDict_Next)
-- read-only view on dictionary items/keys
+Iterating things effectively?
+- iterating a dictionary (PyDict_Next)?
+- read-only view on dictionary items/keys?
 
 ```
 HPy buffer[16];
