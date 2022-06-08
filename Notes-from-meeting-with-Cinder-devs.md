@@ -75,3 +75,6 @@ static HPy init_my_module_impl(HPyContext *ctx) {
 Pointers to issues that were discussed during the meeting:
 * String builder API proposal: https://github.com/hpyproject/hpy/issues/214
 * "Unboxed signature" functions for JIT (argument clinic): https://github.com/hpyproject/hpy/issues/129
+
+***
+* We need some API to check interrupts, call safepoints, etc.
