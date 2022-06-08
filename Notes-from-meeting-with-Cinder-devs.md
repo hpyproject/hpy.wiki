@@ -11,9 +11,9 @@ Iterating things effectively?
 HPy buffer[16];
 start = 0;
 while (...)
-  HPy_ToBuffer(ctx, start)
+  HPy_ssize_t n = HPy_ToBuffer(ctx, start, buffer);
   start += 16;
-  for (i = 0; i<16; ++i)
+  for (i = 0; i< min(n, 16); ++i)
      HPy_Length(ctx, buffer[i])
 ```
 
