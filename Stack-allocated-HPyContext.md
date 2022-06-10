@@ -1,10 +1,10 @@
-We have been discussing this first in our HPy dev call on [July 8th, 2021](https://github.com/hpyproject/hpy/wiki/dev-call-20210708) and discussion weren't intense since then but showed up here and there.
-We recently had more discussion in our Berlin meetup, so I think it's a good time to summarize everything we discussed and agreed on so far.
+We discussed this first in our HPy dev call on [July 8th, 2021](https://github.com/hpyproject/hpy/wiki/dev-call-20210708) and discussion weren't intense since then but showed up here and there.
+We recently had more discussion in our Berlin meetup, so I think it's a good time to summarize everything we talked about so far.
 
 ### Introduction and Motivation
 
-Since the HPy context is *NOT* opaque and crucial for backwards compatibility, it is very important to design it well and be aware that the made design decisions will then be there forever.
-We still make breaking changes to HPy since we still see it in an early phase and we don't have lot's of packages yet that would needed to be fixed if we do breaking changes. 
+Since the HPy context is *NOT* opaque and crucial for backwards compatibility, it is very important to design it well and be aware that the made design decisions will then be there forever (or at least for a long time).
+We still make breaking changes to HPy since we still see it in an early phase and we don't have a lot of packages yet that would needed to be fixed if we do breaking changes. 
 However, I think this is changing slowly and we need to agree on the final context structure ASAP.
 
 Right now, `HPyContext` is a big (generated) structure looking like this (see also: [autogen_ctx.h](https://github.com/hpyproject/hpy/blob/master/hpy/devel/include/hpy/universal/autogen_ctx.h)):
