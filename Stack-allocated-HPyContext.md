@@ -1,7 +1,7 @@
 We discussed this first in our HPy dev call on [July 8th, 2021](https://github.com/hpyproject/hpy/wiki/dev-call-20210708) and discussion weren't intense since then but showed up here and there.
 We recently had more discussion in our Berlin meetup, so I think it's a good time to summarize everything we talked about so far.
 
-### Introduction and Motivation
+# Introduction and Motivation
 
 Since the HPy context is *NOT* opaque and crucial for backwards compatibility, it is very important to design it well and be aware that the made design decisions will then be there forever (or at least for a long time).
 We still make breaking changes to HPy since we still see it in an early phase and we don't have a lot of packages yet that would needed to be fixed if we do breaking changes. 
@@ -33,7 +33,7 @@ First of all, HPy only guarantees that the received `HPyContext *` (and it's con
 Having this opportunity is IMO very powerful but I will explain that in detail in a later section.
 The common way to do so is to allocate data structures on the stack for every call. Since calls may be very frequent and are most certainly crucial for performance, the can only have a stack-allocated `HPyContext` if the structure is reasonably small (let's say, a few words).
 
-### Proposal
+# Proposal
 
 The proposed structure for `HPyContext` to prepare it for stack-allocation is inspired by `JNIEnv` (see [jni.h](https://github.com/openjdk/jdk/blob/0901548833a0125f15fede64bc2e7dbe84fed42d/src/java.base/share/native/include/jni.h#L792)). `JNIEnv` is very minimal and basically just contains a pointer to the function table.
 Hence, the idea is to move all members that will be the _same_ for each all into separate data structures:
@@ -66,7 +66,7 @@ struct _HPyFunctionTable_s {
 }
 ```
 
-### Requirements for `HPyContext`
+# Requirements for `HPyContext`
 
 1. Provide call-specific data
 2. Provide thread-local data
@@ -77,9 +77,9 @@ struct _HPyFunctionTable_s {
 7. Fast access (ideally just one indirection) to context members (mostly handles and functions)
 8. Low overhead for preparing the `HPyContext` for a downcall.
 
-### Discussion
+# Discussion
 
-**Stack-allocated context**
+## Stack-allocated context
 
 Referring to the list of requirements, stack-allocated `HPyContext` structs are able to fulfill many of the requirements.
 Providing *call-specific data* is easy since we can just allocate a fresh context on the stack for every downcall. In order to ensure that the preparation of the context has *low overhead for a downcall*, the handle and function tables as well as the context meta info will just be shared.
@@ -92,7 +92,7 @@ Second, *support for upcall specializations* is a bit annoying since the called 
 
 Calling *C functions of other HPy extensions* is just the same as with every other context.
 
-**Heap-allocated context**
+## Heap-allocated context
 
 We can achieve most of the goals with heap-allocated contexts as well. However, that does not happen automatically but we need to have some context caching and the necessary management.
 The idea here is: every time when a downcall happens, we fetch a currently unused (heap-allocated) context from some (lock-free) cache and patch it appropriately. The *preparation for the downcall* will also have a low overhead since as for the stack-allocated context, we will reuse all built-in handles and function pointers and everything but call-specific data.
@@ -102,17 +102,17 @@ The big advantage of this approach is the fast member access since there is just
 
 *Support for upcall specializations* is still a bit annoying since the called runtime function still cannot just use the context's pointer for caching because we are fetching a pre-allocated context from the context cache (doesn't need to be the same one every time). So, we need to carry some extra data (maybe a token) for that as well.
 
-### Summary
+# Summary
 
-**Stack-allocated context**
+## Stack-allocated context
 * Satisfies requirements 1., 2., 3., 5., 8. out of the box.
 * Major (expected) drawback: the additional indirection (and implied performance penalty) for accessing built-in handles and functions.
 
-**Heap-allocated context**
+## Heap-allocated context
 * Satisfies requirements 1., 2., 3., 5., 7., 8. (but not out of the box).
 * Major drawback: Context caching is strongly required and this may very complex.
 
-### Making a Decision
+# Making a Decision
 
 In order to make a decision on how we should switch to stack-allocated context (using the proposed structure), we need to do benchmarks on the performance impact due to the additional indirection overhead.
 
