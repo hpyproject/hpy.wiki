@@ -68,16 +68,18 @@ struct _HPyFunctionTable_s {
 
 ### Requirements for `HPyContext`
 
-* Provide call-specific data
-* Provide thread-local data
-* Support sub-interpreters
-* Carry data to be able to do upcall specialization
-* Provide lifeness scopes for handles
-* Call C functions of other HPy extensions
-* Fast access (ideally just one indirection) to context members (mostly handles and functions)
-* Low overhead for preparing the `HPyContext` for a downcall.
+1. Provide call-specific data
+2. Provide thread-local data
+3. Support sub-interpreters
+4. Carry data to be able to do upcall specialization
+5. Provide lifeness scopes for handles
+6. Call C functions of other HPy extensions
+7. Fast access (ideally just one indirection) to context members (mostly handles and functions)
+8. Low overhead for preparing the `HPyContext` for a downcall.
 
 ### Discussion
+
+**Stack-allocated context**
 
 Referring to the list of requirements, stack-allocated `HPyContext` structs are able to fulfill many of the requirements.
 Providing *call-specific data* is easy since we can just allocate a fresh context on the stack for every downcall. In order to ensure that the preparation of the context has *low overhead for a downcall*, the handle and function tables as well as the context meta info will just be shared.
@@ -89,6 +91,26 @@ However, a stack-allocated context performance worse on two points: First, *acce
 Second, *support for upcall specializations* is a bit annoying since the called runtime function cannot just use the context's pointer for caching (since that will be different for every downcall) but the context needs to carry some extra data (maybe a token) for that.
 
 Calling *C functions of other HPy extensions* is just the same as with every other context.
+
+**Heap-allocated context**
+
+We can achieve most of the goals with heap-allocated contexts as well. However, that does not happen automatically but we need to have some context caching and the necessary management.
+The idea here is: every time when a downcall happens, we fetch a currently unused (heap-allocated) context from some (lock-free) cache and patch it appropriately. The *preparation for the downcall* will also have a low overhead since as for the stack-allocated context, we will reuse all built-in handles and function pointers and everything but call-specific data.
+In order to have *thread-local data*, we can just have a context cache per thread.
+Same for the subinterpreters.
+The big advantage of this approach is the fast member access since there is just one indirection starting with the context pointer.
+
+*Support for upcall specializations* is still a bit annoying since the called runtime function still cannot just use the context's pointer for caching because we are fetching a pre-allocated context from the context cache (doesn't need to be the same one every time). So, we need to carry some extra data (maybe a token) for that as well.
+
+### Summary
+
+**Stack-allocated context**
+* Satisfies requirements 1., 2., 3., 5., 8. out of the box.
+* Major (expected) drawback: the additional indirection (and implied performance penalty) for accessing built-in handles and functions.
+
+**Heap-allocated context**
+* Satisfies requirements 1., 2., 3., 5., 7., 8. (but not out of the box).
+* Major drawback: Context caching is strongly required and this may very complex.
 
 ### Making a Decision
 
