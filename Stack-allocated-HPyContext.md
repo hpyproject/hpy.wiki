@@ -119,3 +119,8 @@ In order to make a decision on how we should switch to stack-allocated context (
 My expectation is that since the `HPyContext` is then stack-allocated and since the stack is mostly in the CPU's L1 cache, the first indirection is very cheap (like just a few CPU cycles) whereas this could be way worse for a heap-allocated context.
 I expect the second indirection to be as expensive as accessing the heap-allocated struct with a reasonable chance of even better performance since we can now mark the whole built-in handle and function tables to be constant. That would put less caching restrictions on those.
 But that remains to be shown.
+
+# References
+
+Please see also some description/analysis about `JNIEnv` here:
+* [The Java Native Interface](https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui.inst.200/files/staff/domaschka/misc/jni_programmers_guide_spec.pdf) in `Section 11.5 "The JNIEnv Interface Pointer"`
