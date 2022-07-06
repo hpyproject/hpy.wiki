@@ -1,0 +1,18 @@
+#####################
+Dev Call: 7 July 2022
+#####################
+
+Present
+-------
+TBD
+
+Agenda
+------
+* SciPy 2022 HPy BoF session topics
+* Pillow migration progress (Du Toit)
+* HPy Sprint Düsseldorf
+* HPyContext backwards compatiblity (PR-331)
+* NumPy migration progress
+* HPy metaclass support
+* HPyContext layout (https://github.com/hpyproject/hpy/issues/330)
+* Compatibility with 3.11 alpha 5 (https://github.com/hpyproject/hpy/issues/288)
