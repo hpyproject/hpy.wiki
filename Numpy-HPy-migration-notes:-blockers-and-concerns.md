@@ -13,6 +13,8 @@ Migration path concerns:
 * NumPy API: expose second capsule and header(s) with HPy based APIs?
   * legacy NumPy APIs would eventually delegate to the HPy versions
   * opportunity to get rid of legacy NumPy APIs/do some NumPy API cleanup
+* global caches
+  * there are some global (as in C level global variables) caches, those need some indirection, e.g.: store them in capsule accessed via `HPyGlobal`, but then the cost of loading the `HPy` from `HPyGlobal` and loading of the capsule contents (2 HPy API calls) may spoil the caching benefit altogether
 
 ---
 Architecture/code style concerns:
