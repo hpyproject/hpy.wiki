@@ -15,6 +15,7 @@ Migration path concerns:
   * opportunity to get rid of legacy NumPy APIs/do some NumPy API cleanup
 * global caches
   * there are some global (as in C level global variables) caches, those need some indirection, e.g.: store them in capsule accessed via `HPyGlobal`, but then the cost of loading the `HPy` from `HPyGlobal` and loading of the capsule contents (2 HPy API calls) may spoil the caching benefit altogether
+  * can be solved by module state and "arg clinic" which would directly pass the module state as an argument
 
 ---
 Architecture/code style concerns:
