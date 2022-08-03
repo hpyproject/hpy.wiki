@@ -37,3 +37,4 @@
 - `NumPy HPy migration notes <./Numpy-HPy-migration-notes:-blockers-and-concerns>`_
 - `HPy and Cinder devs meeting notes <./Notes-from-meeting-with-Cinder-devs>`_
 - `Stack-allocated HPyContext <./Stack-allocated-HPyContext>`_
+- `SciPy 2022 NumPy Porting Discussion <./scipy-2022-numpy-porting-discussion>`_
