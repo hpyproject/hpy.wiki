@@ -13,3 +13,4 @@ Agenda
 * NumPy migration progress
 * Cython/HPy
 * HPy trace mode
+* Module state (https://github.com/hpyproject/hpy/pull/328)
