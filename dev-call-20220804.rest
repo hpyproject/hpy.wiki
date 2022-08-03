@@ -1,0 +1,15 @@
+#####################
+Dev Call: 4 August 2022
+#####################
+
+Present
+-------
+TBD
+
+
+Agenda
+------
+* HPy Sprint Düsseldorf
+* NumPy migration progress
+* Cython/HPy
+* HPy trace mode
