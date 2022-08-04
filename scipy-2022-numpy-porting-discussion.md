@@ -57,6 +57,7 @@ Stepan's notes, with the headng of the concern in bold:
 
    Sebastian said that he thinks that just using an HPyGlobal would be
    fine.
+   Note (ss): `HPyGlobal` cannot store anything else than `HPy`. The caches I had in mind hold also primitive C types. We can solve that with the module state/context. However, my fear was mainly that the overhead of calling into HPy to retrieve the cache (either via module state or whatever else HPy provides for this) may diminish the advantage of the caching itself
 
 7. **PyArrayObject* -> HPy removes type information and type checking:**
 
