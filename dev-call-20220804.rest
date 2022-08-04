@@ -14,3 +14,4 @@ Agenda
 * Cython/HPy
 * HPy trace mode
 * Module state (https://github.com/hpyproject/hpy/pull/328)
+* Metaclass PR
