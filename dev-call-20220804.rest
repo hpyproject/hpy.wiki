@@ -43,17 +43,20 @@ Cython/HPy
 Misc
 ----
 * Metaclass PR
+
   * Tries to solve two issues: inheritance and metaclasses
   * We should split these problems
   * We can have a special solution for metaclasses right now and properly fix
     it with the inheritance solution
+
 * Module state
+
   * If we have the module state, one can ask: what's the point then for
     HPyGlobal?
-  * HPyGlobal makes migration easier because you can replace fromer C global
+  * HPyGlobal makes migration easier because you can replace former C global
     variables with it.
   * but module state
-  * There is another alternative to module state: a _module context_ (like
+  * There is another alternative to module state: a *module context* (like
     HPyContext but specific to the module). The difference to module state is
     that it would already provide handles.
   * Let's add this to the HPy sprint topics list. Stepan will prepare some
