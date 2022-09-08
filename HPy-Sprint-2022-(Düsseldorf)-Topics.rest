@@ -1,6 +1,7 @@
 In preparation for our HPy sprint (https://hpyproject.org/blog/posts/2022/07/dusseldorf-sprint-2022/), here is a list of topics we want to discuss or work on:
 
 * Platform tag for (pure) HPy universal binaries
+
   * Sort out what to do about mixed-mode binaries (= universal + legacy)
 * HPy porting example (Simon): https://github.com/hpyproject/hpy/pull/246
 * Module state (Stepan, Florian)
