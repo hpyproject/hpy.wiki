@@ -31,6 +31,11 @@
 - `Taking the C API to the Next Level <./c-api-next-level-manifesto>`_
 
 
+`HPy Sprints`
+--------------------------------------
+- `Düsseldorf 2022 topics <./HPy-Sprint-2022-(Düsseldorf)-Topics>`_
+
+
 `Misc Notes`
 --------------------------------------
 
