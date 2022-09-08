@@ -17,6 +17,7 @@ HPy Sprint
 Misc
 ----
 * Matti was working on HPy 0.0.4 branch in PyPy.
+
   * Everything works except the debug mode tests about returning/accessing
     invalid handles. Accessing a closed handle is meant to be a fatal error.
     There is no way to recover. It works on CPython but it's not a strict
@@ -34,6 +35,7 @@ Misc
 Pillow
 ------
 * Du Toit did some measurements with CPython and GraalPy.
+
   * Compared original (not migrated) version to the migrated version.
   * In all cases, the modules were built with the runtime they were in the end
     executed. This means we run with LLVM.
@@ -45,6 +47,7 @@ NumPy/HPy Progress
 * Florian concentrates on performance work on GraalPy side. GraalPy should get
   as close as possible to CPython performance.
 * Mohaned is working on making NumPy test and benchmarks run by removing cut-offs.
+
   * Tests are already working.
   * There is a problem because we switched to heap types. Slot inheritance is
     working a bit different in that case because `tp_as_number` is always not
