@@ -4,6 +4,7 @@
 `Dev Call Minutes <./dev-calls>`_
 -------------------------------------------
 
+* `8 September 2022 <./dev-call-20220908>`_
 * `4 August 2022 <./dev-call-20220804>`_
 * `7 July 2022 <./dev-call-20220707>`_
 * `2 June 2022 <./dev-call-20220602>`_
