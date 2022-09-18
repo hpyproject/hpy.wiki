@@ -14,5 +14,6 @@ In preparation for our HPy sprint (https://hpyproject.org/blog/posts/2022/07/dus
   * initially suggested for Numpy porting: https://github.com/hpyproject/hpy/wiki/Numpy-HPy-migration-notes:-blockers-and-concerns
 
   * Mark Shannon suggests something similar in https://github.com/markshannon/New-C-API-for-Python/blob/main/DesignRules.md#provide-a-safe-and-easy-to-use-set-of-casts
+* triage GitHub issues and PRs
 
 The names in the parenthesis are just referring to people who were already involved in that topic. Everyone is, of course, free to work on any topic.
