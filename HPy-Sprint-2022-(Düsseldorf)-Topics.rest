@@ -1,3 +1,4 @@
+
 In preparation for our HPy sprint (https://hpyproject.org/blog/posts/2022/07/dusseldorf-sprint-2022/), here is a list of topics we want to discuss or work on:
 
 * Platform tag for (pure) HPy universal binaries
@@ -17,3 +18,5 @@ In preparation for our HPy sprint (https://hpyproject.org/blog/posts/2022/07/dus
 * triage GitHub issues and PRs
 
 The names in the parenthesis are just referring to people who were already involved in that topic. Everyone is, of course, free to work on any topic.
+
+Slides of Sprint Report: [HPy Sprint 2022.pptx](https://github.com/hpyproject/hpy/files/9631278/HPy.Sprint.2022.pptx)
