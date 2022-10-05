@@ -5,7 +5,7 @@ Dev Call: 6 October 2022
 Present
 -------
 
-* Discussion item: https://github.com/hpyproject/hpy/issues/366
+* Discussion item: Mixed mode binary verification step? https://github.com/hpyproject/hpy/issues/366
 
 * Discussion item: Limited contexts for tp_traverse and tp_destroy
 
