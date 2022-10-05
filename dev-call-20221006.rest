@@ -25,3 +25,6 @@ TBD
 
 * ``HPyBytes_AsString/AS_STRING``: should we remove them and just use the buffer protocol for that?
 
+* Multi-phase module init
+
+* Module state vs HPyGlobal
