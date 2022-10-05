@@ -22,6 +22,7 @@ TBD
   How much should we start to deviate from CPython towards the "ideal" API already now?
 
 * Discussion item:  1.0 release? Should we aim for one since we'll have the ABI version check very soon?
+  * PyPy 0.0.4 seems ready. Review before merge? Can we add it to CI?
 
 * ``HPyBytes_AsString/AS_STRING``: should we remove them and just use the buffer protocol for that?
 
