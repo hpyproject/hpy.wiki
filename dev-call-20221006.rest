@@ -1,13 +1,14 @@
-##########################
+########################
 Dev Call: 6 October 2022
-##########################
+########################
 
 Present
 -------
+TBD
 
 * Discussion item: Mixed mode binary verification step? https://github.com/hpyproject/hpy/issues/366
 
-* Discussion item: Limited contexts for tp_traverse and tp_destroy
+* Discussion item: Limited contexts for ``tp_traverse`` and ``tp_destroy``
 
   Mark has proposed limited contexts for these slots:
   https://github.com/markshannon/New-C-API-for-Python/blob/main/DesignRules.md#all-functions-to-take-an-opaque-context
@@ -21,4 +22,6 @@ Present
   How much should we start to deviate from CPython towards the "ideal" API already now?
 
 * Discussion item:  1.0 release? Should we aim for one since we'll have the ABI version check very soon?
+
+* ``HPyBytes_AsString/AS_STRING``: should we remove them and just use the buffer protocol for that?
 
