@@ -12,7 +12,6 @@ Agenda
 -------
 
 * Discussion item: Mixed mode binary verification step? https://github.com/hpyproject/hpy/issues/366
-
 * Discussion item: Limited contexts for ``tp_traverse`` and ``tp_destroy``
 
   Mark has proposed limited contexts for these slots:
@@ -23,17 +22,12 @@ Agenda
   ctx->Is available to tp_traverse
 
 * Discussion item:  Clarify encoding used for C strings in the API. #355
-
   How much should we start to deviate from CPython towards the "ideal" API already now?
-
 * Discussion item:  1.0 release? Should we aim for one since we'll have the ABI version check very soon?
 
   * PyPy 0.0.4 seems ready. Review before merge? Can we add it to CI?
-
 * ``HPyBytes_AsString/AS_STRING``: should we remove them and just use the buffer protocol for that?
-
 * Multi-phase module init
-
 * Module state vs HPyGlobal
 
 
@@ -76,6 +70,7 @@ Multi-phase module init
 * Tim asks: how is multi-phase module init related to subinterpreters?
 * Petr: all modules should be sub-interpreter ready. The multi-phase module init basically asks for that.
   Current doc says: you shouldn't use multi-phase module init if not subinterpreter ready.
+
   * What does subinterpreter ready mean?
     Modules might be initialized multiple times. Simplest way: just have a global flag that already initialized.
 * Stepan: it looks like that multi-phase module init and subinterpreters are still orthogonal. We could just have multi-phase module init and have a flags for subinterpreter-readiness
