@@ -42,7 +42,6 @@ Misc
 * ``HPyBytes_AsString/AS_STRING``:
   * Currently, pointer is valid as long as the handle. The buffer protocol could be 
   * There is consens that we should keep since there is not much difference to the buffer protocol and it is easier to use.
-  * It's 
   * top4000 uses it 630 times
   * CPython might want to remove it because the underlying storage might be changed
   * Mark will probably remove it from his new API proposal
@@ -74,12 +73,13 @@ Binary verification
 
 Multi-phase module init
 -----------------------
-* Tim asks: how are multi-phase mod init related to subinterpreters
-* Petr: all modules should be sub-interpreter ready; the multi-phase mod init basically asks for that.
-        current doc says: you shouldn't use MPMI if not sub-int ready; what does sub-int ready mean?
-        modules might be initialized multiple times; simplest fix: just have a global flag that already initialized
-* Stepan: it looks like that MPMI and SI are still orthogonal; we could just have MPMI and have a flags fro SI-readiness
-* Petr strongly recommends to use MPMI from the beginning
+* Tim asks: how is multi-phase module init related to subinterpreters?
+* Petr: all modules should be sub-interpreter ready. The multi-phase module init basically asks for that.
+  Current doc says: you shouldn't use multi-phase module init if not subinterpreter ready.
+  * What does subinterpreter ready mean?
+    Modules might be initialized multiple times. Simplest way: just have a global flag that already initialized.
+* Stepan: it looks like that multi-phase module init and subinterpreters are still orthogonal. We could just have multi-phase module init and have a flags for subinterpreter-readiness
+* Petr strongly recommends to use multi-phase module init from the beginning
 
 
 Minimal context for ``tp_traverse``, ``tp_destroy``
