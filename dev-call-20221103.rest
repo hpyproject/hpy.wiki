@@ -1,0 +1,14 @@
+#########################
+Dev Call: 3 November 2022
+#########################
+
+
+Present
+-------
+TBD
+
+
+Agenda
+------
+* Status updates
+* Next release: ``0.9``
