@@ -22,7 +22,7 @@ Agenda
 
   * `Debug mode: Check correct context usage <https://github.com/hpyproject/hpy/pull/363>`_
   * `HPy ABI version verification <https://github.com/hpyproject/hpy/pull/356>`_
-  * `Exact type checks with HPyType_Check <https://github.com/hpyproject/hpy/pull/309>`_
+  * `Exact type checks with HPy_TypeCheck <https://github.com/hpyproject/hpy/pull/309>`_
   * `Multi-phase module init <https://github.com/hpyproject/hpy/pull/353>`_
   * `Module-state support <https://github.com/hpyproject/hpy/pull/328>`_
 
