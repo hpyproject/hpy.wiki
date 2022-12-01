@@ -1,0 +1,42 @@
+#########################
+Dev Call: 1 December 2022
+#########################
+
+
+Present
+-------
+TBD
+
+
+Agenda
+------
+
+* Next release `0.9 <https://github.com/hpyproject/hpy/milestone/1>`_: We need to decide on a few things
+
+  * `Issue 343 <https://github.com/hpyproject/hpy/issues/343>`_: Use fixed-width integers in the ABI.
+  * `Issue 354 <https://github.com/hpyproject/hpy/issues/354>`_: Use Python class names for context handles.
+  * `Issue 355 <https://github.com/hpyproject/hpy/issues/355>`_: Make expected encoding of C strings explicit.
+  * The `bytes <https://github.com/hpyproject/hpy/issues/181>`_ / `string <https://github.com/hpyproject/hpy/issues/214>`_ builder API is a possible project for interns. It won't certainly make it into 0.9.
+
+* Decide on PRs:
+
+  * `Debug mode: Check correct context usage <https://github.com/hpyproject/hpy/pull/363>`_
+  * `HPy ABI version verification <https://github.com/hpyproject/hpy/pull/356>`_
+  * `Exact type checks with HPyType_Check <https://github.com/hpyproject/hpy/pull/309>`_
+  * `Multi-phase module init <https://github.com/hpyproject/hpy/pull/353>`_
+  * `Module-state support <https://github.com/hpyproject/hpy/pull/328>`_
+
+* Merged PRs:
+
+  * `Enable slots HPy_tp_str and HPy_tp_hash. <https://github.com/hpyproject/hpy/pull/385>`_
+  * `HPyBytes_AsString should return const char pointer. <https://github.com/hpyproject/hpy/pull/383>`_
+  * `Make HPy compatible with Python 3.11 <https://github.com/hpyproject/hpy/pull/381>`_
+  * `Introduce Capsule API <https://github.com/hpyproject/hpy/pull/308>`_
+  * `Improve API/implementation for HPyCapsule_Destructor <https://github.com/hpyproject/hpy/pull/378>`_
+  * `Add some more built-in types/objects to context <https://github.com/hpyproject/hpy/pull/376>`_
+  * `Introduce HPy_DelAttr(_s) and HPy_DelItem(_i/_s) <https://github.com/hpyproject/hpy/pull/372>`_
+  * `Introduce HPy trace mode <https://github.com/hpyproject/hpy/pull/339>`_
+  * `Use CPython FASTCALL to optimise hpy function call <https://github.com/hpyproject/hpy/pull/368>`_
+  * `Introduce the Hybrid ABI <https://github.com/hpyproject/hpy/pull/371>`_
+
+* Status updates
