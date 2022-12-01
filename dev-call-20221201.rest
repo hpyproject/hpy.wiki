@@ -5,7 +5,7 @@ Dev Call: 1 December 2022
 
 Present
 -------
-TBD
+Stepan, Mohaned, Tim, Florian, Simon, Matti
 
 
 Agenda
@@ -41,3 +41,22 @@ Agenda
   * `Introduce the Hybrid ABI <https://github.com/hpyproject/hpy/pull/371>`_
 
 * Status updates
+
+
+Release 0.9
+-----------
+
+* `Issue 343 <https://github.com/hpyproject/hpy/issues/343>`_: Yes, let's do that. At least use ``int64_t`` for ``long``.
+* `Issue 354 <https://github.com/hpyproject/hpy/issues/354>`_
+
+  * There is a philosophy of being more Python-ish. So, it would make sense to change the name.
+  * From the *easy migration-path perspective*, it is not preferable.
+  * Decision: we are more a C-level API, so we keep the C-level naming style.
+
+* `Issue 355 <https://github.com/hpyproject/hpy/issues/355>`_: Just do it.
+* `Issue 274 <https://github.com/hpyproject/hpy/issues/274>`_: there is a preference to fully implement it on HPy. We can just copy the code from CPython (and maybe from MUSL Libc).
+* `Issue 386 <https://github.com/hpyproject/hpy/issues/386>`_: Let's first try to optimize existing impl and revisit if that isn't enough.
+* `Multi-phase module init <https://github.com/hpyproject/hpy/pull/353>`_:
+    Main problem: CPython implementation seems to be hacked on top of existing code for backwards compatibility. We can do more meaningful stuff.
+    In particular: don't use the module def.
+* `Module-state support <https://github.com/hpyproject/hpy/pull/328>`_: is bascially ready but we might consider introducing a new calling convention that gives access to the class and indrectly to the module.
