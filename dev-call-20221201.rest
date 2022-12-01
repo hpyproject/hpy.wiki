@@ -17,6 +17,7 @@ Agenda
   * `Issue 354 <https://github.com/hpyproject/hpy/issues/354>`_: Use Python class names for context handles.
   * `Issue 355 <https://github.com/hpyproject/hpy/issues/355>`_: Make expected encoding of C strings explicit.
   * The `bytes <https://github.com/hpyproject/hpy/issues/181>`_ / `string <https://github.com/hpyproject/hpy/issues/214>`_ builder API is a possible project for interns. It won't certainly make it into 0.9.
+  * `Issue 386 <https://github.com/hpyproject/hpy/issues/386>`_: Add HPy<type>_Check for all fast equivalent type checks in CPython.
 
 * Decide on PRs:
 
