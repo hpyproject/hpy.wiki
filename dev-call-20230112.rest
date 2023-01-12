@@ -1,0 +1,32 @@
+#########################
+Dev Call: 12 January 2023
+#########################
+
+
+Present
+-------
+TBD
+
+
+Agenda
+------
+
+* Next release `0.9 <https://github.com/hpyproject/hpy/milestone/1>`_: I think the major parts are mostly ready. Some important PRs still need to be reviewed and merged.
+
+  * `Multi-phase module init <https://github.com/hpyproject/hpy/pull/393>`_
+  * `Use fixed-width integers and clarify encoding of C strings <https://github.com/hpyproject/hpy/pull/394>`_
+  * `Support vectorcall protocol <https://github.com/hpyproject/hpy/pull/390>`_
+  * `Debug mode: Check correct context usage <https://github.com/hpyproject/hpy/pull/363>`_
+  * `Exact type checks with HPy_TypeCheck <https://github.com/hpyproject/hpy/pull/309>`_
+
+  * `Module-state support <https://github.com/hpyproject/hpy/pull/328>`_
+
+* Merged PRs:
+
+  * `Fix microbenchmarks <https://github.com/hpyproject/hpy/pull/361>`_
+  * `Build static libraries of HPy devel sources for testing <https://github.com/hpyproject/hpy/pull/379>`_
+  * `HPy ABI version verification <https://github.com/hpyproject/hpy/pull/387>`_
+  * `Fix GitHub actions <https://github.com/hpyproject/hpy/pull/388>`_
+  * `Split valgrind tests <https://github.com/hpyproject/hpy/pull/391>`_
+
+* Status updates
