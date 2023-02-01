@@ -38,8 +38,6 @@ It's (again) all about the next release `0.9 <https://github.com/hpyproject/hpy/
   * Less controversial ones::
    
       int HPySequence_Check(HPyContext *ctx, HPy h);
-      HPy HPy_MaybeGetAttr_s(HPyContext *ctx, HPy obj, const char *name);
-      int HPy_SetType(HPyContext *ctx, HPy obj, HPy type);
       int HPyType_IsSubtype(HPyContext *ctx, HPy sub, HPy type);
       const char *HPyType_GetName(HPyContext *ctx, HPy type);
       HPy HPySeqIter_New(HPyContext *ctx, HPy seq);
@@ -47,13 +45,17 @@ It's (again) all about the next release `0.9 <https://github.com/hpyproject/hpy/
       HPy HPyUnicode_InternFromString(HPyContext *ctx, const char *str);
       HPy HPyUnicode_Substring(HPyContext *ctx, HPy obj, HPy_ssize_t start, HPy_ssize_t end);
       HPy HPyDict_Keys(HPyContext *ctx, HPy h);
-      HPy HPyDict_GetItem(HPyContext *ctx, HPy op, HPy key);
       int HPySlice_Unpack(HPyContext *ctx, HPy slice, HPy_ssize_t *start, HPy_ssize_t *stop, HPy_ssize_t *step);
       HPy HPyContextVar_New(HPyContext *ctx, const char *name, HPy default_value);
       int HPyContextVar_Get(HPyContext *ctx, HPy context_var, HPy default_value, HPy *result);
       HPy HPyContextVar_Set(HPyContext *ctx, HPy context_var, HPy value);
-      int HPyType_CheckSlot(HPyContext *ctx, HPy type, HPyDef *value);
 
+  * Controversial ones::
+   
+      HPy HPy_MaybeGetAttr_s(HPyContext *ctx, HPy obj, const char *name);
+      int HPy_SetType(HPyContext *ctx, HPy obj, HPy type);
+      HPy HPyDict_GetItem(HPyContext *ctx, HPy op, HPy key);
+      int HPyType_CheckSlot(HPyContext *ctx, HPy type, HPyDef *value);
 
 * Misc
 
