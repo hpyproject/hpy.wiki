@@ -87,7 +87,7 @@ Misc
   * Stepan asks Petr for the reason of vectorcall; this is for better performance. There are several sources of better performance depending on what is being called. First because tuple's don't need to be created/unpacked. For methods, it's the extra slot in the args array for self. etc.
   * Given that we already use *fastcall* internally, does vectorcall make sense at all? Petr answers *yes* because fastcall doesn't address all problems.
   * Stepan suggests that we should think of vectorcall as a slot and slots have different calling conventions.
-  * Antonio points out that CPython has also `METH_FASTCALL | METH_KEYWORDS`, which is the same as vectorcall and HPy could take use of that. Maybe use that as default? Petr pointed out that sometimes it is preferable to take keyword args as dictionary if you pass it to some other functions.
+  * Antonio points out that CPython has also `METH_FASTCALL | METH_KEYWORDS`, which is the same as vectorcall and HPy could take use of that. Maybe use that instead of the other kwargs calling conventions that HPy has? Petr pointed out that sometimes it is preferable to take keyword args as dictionary if you pass it to some other functions.
 
 
 Numpy/HPy
