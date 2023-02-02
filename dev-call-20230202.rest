@@ -5,7 +5,7 @@ Dev Call: 2 February 2023
 
 Present
 -------
-TBD
+Petr V., Florian, Stepan, Antonio, Tim, Du Toit, Matti, Simon
 
 
 Agenda
@@ -36,13 +36,11 @@ It's (again) all about the next release `0.9 <https://github.com/hpyproject/hpy/
 
   * There is a list of API functions we've introduced in our branch that are not yet on master and maybe will never be:
   * Less controversial ones::
-   
-      int HPySequence_Check(HPyContext *ctx, HPy h);
+
       int HPyType_IsSubtype(HPyContext *ctx, HPy sub, HPy type);
       const char *HPyType_GetName(HPyContext *ctx, HPy type);
       HPy HPySeqIter_New(HPyContext *ctx, HPy seq);
       HPy HPyUnicode_FromEncodedObject(HPyContext *ctx, HPy obj, const char *encoding, const char *errors);
-      HPy HPyUnicode_InternFromString(HPyContext *ctx, const char *str);
       HPy HPyUnicode_Substring(HPyContext *ctx, HPy obj, HPy_ssize_t start, HPy_ssize_t end);
       HPy HPyDict_Keys(HPyContext *ctx, HPy h);
       int HPySlice_Unpack(HPyContext *ctx, HPy slice, HPy_ssize_t *start, HPy_ssize_t *stop, HPy_ssize_t *step);
@@ -51,11 +49,13 @@ It's (again) all about the next release `0.9 <https://github.com/hpyproject/hpy/
       HPy HPyContextVar_Set(HPyContext *ctx, HPy context_var, HPy value);
 
   * Controversial ones::
-   
-      HPy HPy_MaybeGetAttr_s(HPyContext *ctx, HPy obj, const char *name);
-      int HPy_SetType(HPyContext *ctx, HPy obj, HPy type);
-      HPy HPyDict_GetItem(HPyContext *ctx, HPy op, HPy key);
-      int HPyType_CheckSlot(HPyContext *ctx, HPy type, HPyDef *value);
+
+      HPy HPy_MaybeGetAttr_s(HPyContext *ctx, HPy obj, const char *name); /* more like HPy_GetAttr_NoError */
+      int HPy_SetType(HPyContext *ctx, HPy obj, HPy type);               /* should eventually go away */
+      HPy HPyDict_GetItem(HPyContext *ctx, HPy op, HPy key);             /* Simon prefers to avoid that and have only the generic API; Antonio argues that it's used a lot. Simon wants HPyDict_GetItemWithError  */
+      int HPyType_CheckSlot(HPyContext *ctx, HPy type, HPyDef *value);   /* CPython is up to introduce
+      HPy HPyUnicode_InternFromString(HPyContext *ctx, const char *str); /* let's leave that out */
+      int HPySequence_Check(HPyContext *ctx, HPy h);
 
 * Misc
 
@@ -63,3 +63,54 @@ It's (again) all about the next release `0.9 <https://github.com/hpyproject/hpy/
   * `Use fixed width integers (at least in ABI) <https://github.com/hpyproject/hpy/issues/343>`_: I'm working on using ``int64_t`` for ``HPy_ssize_t`` but that's a bit cumbersome. We assume that ``sizeof(HPy_ssize_t) == sizeof(Py_ssize_t)`` which could be violated.
   * More doc is needed. In particular API function documentation. If anyone has spare time, please help.
   * We need a few more API functions (or replacements) for Numpy/HPy. I've updated the branches and this is the `current diff <https://github.com/hpyproject/hpy/compare/graal-team/numpy-hpy-port-0.0.5>`_.
+
+Decisions for release
+---------------------
+
+How to resolve `Equivalent of PyObject_TypeCheck <https://github.com/hpyproject/hpy/issues/160>`_
+  Let's go for option 1 as described in the issue.
+
+Do we want an `Eval API <https://github.com/hpyproject/hpy/issues/312>`_? If so, which one?
+  Florian suggests to implement very basic functions like CPython's `Py_CompileString <https://docs.python.org/3/c-api/veryhigh.html?highlight=py_compilestring#c.Py_CompileString>`_ and `PyEval_EvalCode <https://docs.python.org/3/c-api/veryhigh.html?highlight=pyeval_evalcode#c.PyEval_EvalCode>`_. Everyone agrees with that.
+
+
+Misc
+----
+
+* `Use fixed-width integers and clarify encoding of C strings. <https://github.com/hpyproject/hpy/pull/394>`_: Let's not waste time on that and just use ``ssize_t`` for ``HPy_ssize_t``.
+
+* `Support vectorcall protocol <https://github.com/hpyproject/hpy/pull/390>`_
+
+  * Simon is mostly concerned about having so many different but somehow similar calling conventions.
+  * Florian suggests that we could align them. E.g. the ``varargs`` convention already uses CPython's *fastcall* convention but we could also use the vectorcall convention.
+  * Antonio suggested to make vectorcall the default (so, maybe no ``tp_call`` at all).
+  * Stepan asks Petr for the reason of vectorcall; this is for better performance. There are several sources of better performance depending on what is being called. First because tuple's don't need to be created/unpacked. For methods, it's the extra slot in the args array for self. etc.
+  * Given that we already use *fastcall* internally, does vectorcall make sense at all? Petr answers *yes* because fastcall doesn't address all problems.
+  * Stepan suggests that we should think of vectorcall as a slot and slots have different calling conventions.
+
+
+Numpy/HPy
+---------
+
+- CPython goes `int HPyType_CheckSlot(HPyContext *ctx, HPy type, HPyDef *value);`
+- https://github.com/encukou/abi3/issues/19
+
+- Discussion of *controversial* API functions used in the Numpy/HPy port:
+
+``HPy_SetType``
+  Setting the type is only a temporary thing and eventually go away.
+
+``HPyDict_GetItem``
+  Simon prefers to avoid such functions and have only the generic API. Antonio argues that it's used a lot. It's not clear why this function is used. Simon argues that if this is for performance, then again: the runtime should do it (having shortcuts internally instead of doing the full dispatch). If it's because of the different error behavior, then Simon rather prefers to have a ``HPy(Dict)_GetItemWithError``.
+
+``HPy_MaybeGetAttr_s``
+  Similar to ``HpyDict_GetItem``: should it be ``HPy_GetAttr_NoError``. Florian suggests to create an issue for further discussion.
+
+``HPyType_CheckSlot``
+  CPython is up to introduce something similar. It is therefore also a possible way for us. Petr asks, where Numpy is using that since he wants to track that a bit.
+
+``HPyUnicode_InternFromString``
+  It's unclear what guarantees are given with string interning. Matti says, this is a perf optimization. That's something the runtime should do. We won't implement that but use ``HPyUnicode_FromString`` instead.
+
+``HPySequence_Check``
+  We may needs something like this since semantics is derived from slots. Florian will analyze usage of it in Numpy and maybe that helps to make a decision on if and how we should implement that.
