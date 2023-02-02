@@ -65,6 +65,7 @@ It's (again) all about the next release `0.9 <https://github.com/hpyproject/hpy/
         * generates CPython trampolines that fetch the state from module or declaring type (we'll need two trampolines depending on whether the method is added to type or to module).
      * for slots: new macro `HPyDef_STATE_SLOT(myadd, module_state_t, HPy_nd_add)`
      * technical issue for CPython: we need `PyModuleDef` to fetch the state. Solution: create a field for it in `HPyDef`, it will be filled at runtime. The trampoline has access to the `HPyDef`, so it will fetch the `PyModuleDef` from there
+     * suggestions for better name for the macros? We cannot overload `HPyDef_METH` because it takes `...`. We can overload `HPyDef_SLOT`, but both macros should be consistent ideally.
   * `Use fixed width integers (at least in ABI) <https://github.com/hpyproject/hpy/issues/343>`_: I'm working on using ``int64_t`` for ``HPy_ssize_t`` but that's a bit cumbersome. We assume that ``sizeof(HPy_ssize_t) == sizeof(Py_ssize_t)`` which could be violated.
   * More doc is needed. In particular API function documentation. If anyone has spare time, please help.
   * We need a few more API functions (or replacements) for Numpy/HPy. I've updated the branches and this is the `current diff <https://github.com/hpyproject/hpy/compare/graal-team/numpy-hpy-port-0.0.5>`_.
