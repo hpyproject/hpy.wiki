@@ -92,9 +92,6 @@ Misc
 Numpy/HPy
 ---------
 
-- CPython goes `int HPyType_CheckSlot(HPyContext *ctx, HPy type, HPyDef *value);`
-- https://github.com/encukou/abi3/issues/19
-
 - Discussion of *controversial* API functions used in the Numpy/HPy port:
 
 ``HPy_SetType``
@@ -107,10 +104,21 @@ Numpy/HPy
   Similar to ``HpyDict_GetItem``: should it be ``HPy_GetAttr_NoError``. Florian suggests to create an issue for further discussion.
 
 ``HPyType_CheckSlot``
-  CPython is up to introduce something similar. It is therefore also a possible way for us. Petr asks, where Numpy is using that since he wants to track that a bit.
+  CPython is up to introduce `something similar <https://github.com/encukou/abi3/issues/19>`_. It is therefore also a possible way for us. Petr asks, where Numpy is using that since he wants to track that a bit.
 
 ``HPyUnicode_InternFromString``
   It's unclear what guarantees are given with string interning. Matti says, this is a perf optimization. That's something the runtime should do. We won't implement that but use ``HPyUnicode_FromString`` instead.
 
 ``HPySequence_Check``
   We may needs something like this since semantics is derived from slots. Florian will analyze usage of it in Numpy and maybe that helps to make a decision on if and how we should implement that.
+
+Conferences / Sprint
+--------------------
+
+We also quickly talked about conferences. 
+
+* Matti will certainly attend ``SciPy 2023``
+* Antonio (and Simon?) will certainly be at ``PyCon US 2023``
+* One of Tim, Stepan, Florian will try to be at ``EuroPython 2023``
+* There is also a Python core dev sprint in autumn 2023 (Brno, CZ)
+* We could co-locate an HPy sprint with that.
