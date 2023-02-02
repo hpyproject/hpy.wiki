@@ -87,6 +87,7 @@ Misc
   * Stepan asks Petr for the reason of vectorcall; this is for better performance. There are several sources of better performance depending on what is being called. First because tuple's don't need to be created/unpacked. For methods, it's the extra slot in the args array for self. etc.
   * Given that we already use *fastcall* internally, does vectorcall make sense at all? Petr answers *yes* because fastcall doesn't address all problems.
   * Stepan suggests that we should think of vectorcall as a slot and slots have different calling conventions.
+  * Antonio points out that CPython has also `METH_FASTCALL | METH_KEYWORDS`, which is the same as vectorcall and HPy could take use of that. Maybe use that as default? Petr pointed out that sometimes it is preferable to take keyword args as dictionary if you pass it to some other functions.
 
 
 Numpy/HPy
@@ -98,7 +99,7 @@ Numpy/HPy
   Setting the type is only a temporary thing and eventually go away.
 
 ``HPyDict_GetItem``
-  Simon prefers to avoid such functions and have only the generic API. Antonio argues that it's used a lot. It's not clear why this function is used. Simon argues that if this is for performance, then again: the runtime should do it (having shortcuts internally instead of doing the full dispatch). If it's because of the different error behavior, then Simon rather prefers to have a ``HPy(Dict)_GetItemWithError``.
+  Simon prefers to avoid such functions and have only the generic API. Antonio argues that it's used a lot. It's not clear why this function is used. Simon argues that if this is for performance, then again: the runtime should do it (having shortcuts internally instead of doing the full dispatch). If it's because of the different error behavior, then Simon rather prefers to have a ``HPy(Dict)_GetItemNoError``.
 
 ``HPy_MaybeGetAttr_s``
   Similar to ``HpyDict_GetItem``: should it be ``HPy_GetAttr_NoError``. Florian suggests to create an issue for further discussion.
@@ -110,7 +111,7 @@ Numpy/HPy
   It's unclear what guarantees are given with string interning. Matti says, this is a perf optimization. That's something the runtime should do. We won't implement that but use ``HPyUnicode_FromString`` instead.
 
 ``HPySequence_Check``
-  We may needs something like this since semantics is derived from slots. Florian will analyze usage of it in Numpy and maybe that helps to make a decision on if and how we should implement that.
+  We may need something like this since semantics is derived from slots. Florian will analyze usage of it in Numpy and maybe that helps to make a decision on if and how we should implement that.
 
 Conferences / Sprint
 --------------------
