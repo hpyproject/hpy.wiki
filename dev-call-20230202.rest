@@ -59,7 +59,7 @@ It's (again) all about the next release `0.9 <https://github.com/hpyproject/hpy/
 
 * Misc
 
-  * Module state: use separate calling convention? Call for better macro names. https://github.com/hpyproject/hpy/issues/286
+  * Module state: use separate calling convention? Call for better macro names. https://github.com/hpyproject/hpy/issues/286#issuecomment-1413418275
   * `Use fixed width integers (at least in ABI) <https://github.com/hpyproject/hpy/issues/343>`_: I'm working on using ``int64_t`` for ``HPy_ssize_t`` but that's a bit cumbersome. We assume that ``sizeof(HPy_ssize_t) == sizeof(Py_ssize_t)`` which could be violated.
   * More doc is needed. In particular API function documentation. If anyone has spare time, please help.
   * We need a few more API functions (or replacements) for Numpy/HPy. I've updated the branches and this is the `current diff <https://github.com/hpyproject/hpy/compare/graal-team/numpy-hpy-port-0.0.5>`_.
