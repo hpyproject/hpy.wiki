@@ -77,4 +77,4 @@ Vectorcall PR
 Misc
 ----
 
-* Du Toit is preparing work for internship at Oracle. Currently investigating related work, i.e., existing tools and mechanisms like Cython or CPython's subinterpreters.
+* Du Toit is preparing work for internship at Oracle and writing up proposals for his Masters degree. Currently doing background research on potential topics like Cython or CPython's subinterpreters. The current state of the HPy Cython port was discussed, as well as some basics on subinterpreters.
