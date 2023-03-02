@@ -11,7 +11,7 @@ TBD
 Agenda
 ------
 
-It's (again) all about the next release `0.9 <https://github.com/hpyproject/hpy/milestone/1>`_.
+Still working on the release `0.9 <https://github.com/hpyproject/hpy/milestone/1>`_.
 
 * Merged PRs:
 
