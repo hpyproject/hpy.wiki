@@ -1,0 +1,30 @@
+#######################
+Dev Call: 13 April 2023
+#######################
+
+
+Present
+-------
+TBD
+
+
+Agenda
+------
+
+Still working on the release `0.9 <https://github.com/hpyproject/hpy/milestone/1>`_.
+
+* Merged PRs:
+
+  * `Support vectorcall protocol <https://github.com/hpyproject/hpy/pull/390>`_
+
+
+* PRs in progress:
+
+  * `Extend HPy call API <https://github.com/hpyproject/hpy/pull/251>`_
+
+* Numpy/HPy
+
+  * still open::
+
+      HPy HPySeqIter_New(HPyContext *ctx, HPy seq);
+
