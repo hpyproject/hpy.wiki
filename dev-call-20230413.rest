@@ -55,13 +55,13 @@ Numpy/HPy
 
 * We agreed on going for the first option and start upstreaming of heap type migration. This should also give us a better basis for performance comparisons since heap types may also have an impact.
 
-  * Antonio asked Petr, if heap types are the _preferred way_ to define types.
-  * Petr says: yes. Unfortunately, the current C API tutorial 
-* Simon: porting the CPython C API tutorial
+  * Antonio asked Petr, if heap types are the *preferred way* to define types.
+  * Petr says: yes. Unfortunately, the current C API tutorial still uses static types and it is on the agenda to change that.
+* **ACTION ITEM** for Simon: porting the CPython C API tutorial
 
 * Simon suggests to write (micro) benchmarks to get an idea how fast single operations are in comparison to the C API. Florian points out that NumPy's benchmark suite is doing that already for (at least) NumPy operations. But it still makes sense to add more (micro) benchmarks in HPy itself for something like ``HPy_GetItem_i`` (e.g. comparing to ``PyTuple_GET_ITEM``).
 
-* Florian: should we have API like `PySeqIter_New` ?
+* Florian: should we have API like ``PySeqIter_New`` ?
 
   * Petr pointed out that there are plans to introduce some kind of protocol to access sequences (see `this thread <https://discuss.python.org/t/ideas-for-forward-compatible-and-fast-extension-libraries-in-python-3-12/15993>`_)
   * It seems that we should not provide the *old* iter API since there is a good chance that even CPython will replace it by something similar to *HPy protocols* (which we plan to do anyway).
