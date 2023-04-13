@@ -28,3 +28,16 @@ Still working on the release `0.9 <https://github.com/hpyproject/hpy/milestone/1
 
       HPy HPySeqIter_New(HPyContext *ctx, HPy seq);
 
+  * Florian is looking into NumPy/HPy performance of the game-of-life example and NumPy's benchmarks.
+  * Some preliminary numbers on 'numpy-gol.py':
+    
+    Machine: 2,6 GHz 6-Core Intel Core i7, 32 GB 2667 MHz DDR4 (MacOS 12.6.3)
+
+    Payload: NumPy array 180x180 dtype=int64
+
+    ============== ======================= ======================
+    NumPy (C API)  NumPy/HPy (CPython ABI) NumPy/HPy (Hybrid ABI)
+    ============== ======================= ======================
+    728 us +- 5 us 992 us +- 20 us         1240 us +- 150 us
+    ============== ======================= ======================
+
