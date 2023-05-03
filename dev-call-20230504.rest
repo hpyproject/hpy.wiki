@@ -20,6 +20,7 @@ Agenda
 
   * `Support vectorcall protocol <https://github.com/hpyproject/hpy/pull/390>`_
   * `Extend HPy call API <https://github.com/hpyproject/hpy/pull/251>`_
+  * `Docs <https://github.com/hpyproject/hpy/pull/425>`_
 
 * PyCon US / Python Language Summit
 
