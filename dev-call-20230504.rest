@@ -43,4 +43,6 @@ Agenda
   * Discuss on discuss.python.org and with numpy.
   * Release HPy 1.0.0.
   * Merge numpy HPy branch and save the world!
+  * ...
+  * Cython/HPy
 
