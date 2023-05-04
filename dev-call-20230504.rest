@@ -45,4 +45,8 @@ Agenda
   * Merge numpy HPy branch and save the world!
   * ...
   * Cython/HPy
+  * PyO3/HPy
+      * https://github.com/PyO3/pyo3/issues/3052#issuecomment-1475234924
+      * https://github.com/PyO3/pyo3/issues/1113
+      * https://github.com/messense/hpy/tree/rust/hpy/devel/rust/hpy-sys
 
