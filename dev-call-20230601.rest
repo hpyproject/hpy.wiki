@@ -46,3 +46,4 @@ Misc
 
 * Du Toit is finishing up his Master's thesis and will upload it to Discord to get feedback.
 * Since the official Python language `blog post <https://pyfound.blogspot.com/2023/05/the-python-language-summit-2023-three.html>`_ is out, Florian will prepare an HPy blog post as well.
+* We've added some comments and new issues to https://github.com/capi-workgroup/problems. Please review them and/or add more.
