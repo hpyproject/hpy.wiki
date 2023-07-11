@@ -2,6 +2,7 @@
 Monthly Dev Call Minutes
 ########################
 
+* `6 July 2023 <./dev-call-20230706>`_
 * `1 June 2023 <./dev-call-20230601>`_
 * `4 May 2023 <./dev-call-20230504>`_
 * `13 April 2023 <./dev-call-20230413>`_
