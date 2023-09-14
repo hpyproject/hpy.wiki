@@ -1,0 +1,44 @@
+###########################
+Dev Call: 14 September 2023
+###########################
+
+
+Present
+-------
+Antonio, Florian, Du Toit, Tim, Matti
+
+
+Agenda
+------
+
+* Cython/HPy
+
+Cython/HPy
+----------
+
+* Du Toit and Florian are now using ``HPyGlobal``
+* In the long run, we should also use module state
+* The current idea concerning module state is to have two signatures for each slot: one w/ and w/o module state.
+* This will be slower to support on CPython since we need to fetch the module object in the trampoline which might involve some lookup.
+* Anyway, we decided to go for the *clean* solution even if it is not easy
+
+HPy/WASM
+--------
+
+* An interesting project and we are happy to help with any issues
+* We are also a bis surprised (and happy) that it compiles and works on WASM since it uses a 32-bit architecture and we've never tested that before.
+* We agreed to add a 32-bit machine in the CI.
+
+
+HPy Meetup Brno
+---------------
+
+* Let's arrive on Thursday and start the meetup on Friday morning
+* We will just hang around in cafes since we will do the Meetup over the weekend.
+* Florian/Stepan will lookup hotel and announce best options (for them)
+
+
+HPy 0.9.0
+---------
+
+* 
