@@ -18,9 +18,13 @@ Cython/HPy
 
 * Du Toit and Florian are now using ``HPyGlobal``
 * In the long run, we should also use module state
-* The current idea concerning module state is to have two signatures for each slot: one w/ and w/o module state.
-* This will be slower to support on CPython since we need to fetch the module object in the trampoline which might involve some lookup.
-* Anyway, we decided to go for the *clean* solution even if it is not easy
+
+  * The current idea concerning module state is to have two signatures for each slot: one w/ and w/o module state.
+  * This will be slower to support on CPython since we need to fetch the module object in the trampoline which might involve some lookup.
+  * Anyway, we decided to go for the *clean* solution even if it is not easy
+
+* The main goal in Cython/HPy now is to make the test suite run (in both cases, when compiling for C API and HPy hybrid ABI).
+* It's hard to make cut offs using `HPy_As/FromPyObject` since a lot of the code generation is done ad-hoc in various places but also reuses parts that we've already migrated. So, there is no clear *interface* between parts where we can easily do a cut off.
 
 HPy/WASM
 --------
@@ -41,4 +45,5 @@ HPy Meetup Brno
 HPy 0.9.0
 ---------
 
-* 
+* GraalPy adopted HPy 0.9rc2 and will be in the next release which is scheduled for Sept 19th, 2023.
+* I will do a few minor doc fixes and then do the stable release 0.9.
