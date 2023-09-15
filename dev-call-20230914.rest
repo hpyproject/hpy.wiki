@@ -46,4 +46,8 @@ HPy 0.9.0
 ---------
 
 * GraalPy adopted HPy 0.9rc2 and will be in the next release which is scheduled for Sept 19th, 2023.
-* I will do a few minor doc fixes and then do the stable release 0.9.
+* I will do a few minor fixes and then do the stable release 0.9.
+
+  * Test if ``Python 3.12.0 candidate 2`` works with HPy
+  * Do a small fix in `HPy Quickstart <https://docs.hpyproject.org/en/latest/quickstart.html>`_: The installation command should be replaced by ``python3 -m pip install hpy`` (and maybe a second command using ``python3 -m pip install git+https://github.com/hpyproject/hpy.git#egg=hpy`` for installing from current master)
+  * Fix `#448 <https://github.com/hpyproject/hpy/issues/448>`_
