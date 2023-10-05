@@ -47,6 +47,7 @@
 `HPy Sprints`
 --------------------------------------
 - `Düsseldorf 2022 topics <./HPy-Sprint-2022-(Düsseldorf)-Topics>`_
+- `Brno 2022 topics <./Brno-Meetup-2023>`_
 
 
 `Misc Notes`
