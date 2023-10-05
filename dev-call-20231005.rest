@@ -32,7 +32,7 @@ CPython core dev sprint C API summit
 * Comments from Petr
 
   * Petr will give a talk about the future of the C API (basically big list of suggestions)
-  * let's make the HPy talk a collection of _extra ideas_ for that
+  * let's make the HPy talk a collection of *extra ideas* for that
   * We should mainly talk about benefits of context and handles, and
   * show the benefit of the HPy context.
 
