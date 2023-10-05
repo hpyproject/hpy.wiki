@@ -47,7 +47,7 @@ HPy Helpers
 * He is curious about the *updating story*. How would we propagate a bug fix?
 * Maybe we should ship a shared lib and load it.
 * It might be useful to compile a HPy helpers version into the extension such that we can.
-* Florian will open an issue for further discussion.
+* Florian will open an issue for further discussion (see `#450 <https://github.com/hpyproject/hpy/issues/450>`_)
 
 
 Cython/HPy
