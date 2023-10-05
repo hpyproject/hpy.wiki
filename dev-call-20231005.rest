@@ -5,7 +5,7 @@ Dev Call: 14 September 2023
 
 Present
 -------
-TBD
+Stepan, Florian, Matti, 
 
 
 Agenda
@@ -17,3 +17,9 @@ Agenda
 
 CPython core dev sprint C API summit
 ------------------------------------
+
+* Ideas for C API summit pres:
+* handles allow boxing
+* refcounting in no-gil
+* API vs. ABI: you can have ABI stabililty and back
+* context arg allows specializations (profiling in upcalls; specialized upcall functions)
