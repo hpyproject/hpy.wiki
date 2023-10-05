@@ -46,7 +46,7 @@ HPy Helpers
 * Stepan is not sure if the current way of shipping helpers is good
 * He is curious about the *updating story*. How would we propagate a bug fix?
 * Maybe we should ship a shared lib and load it.
-* It might be useful to compile a HPy helpers version into the extension such that we can.
+* It might be useful to compile a HPy helpers version into the extension such that the runtime can check and refuse to run helpers with known issues
 * Florian will open an issue for further discussion (see `#450 <https://github.com/hpyproject/hpy/issues/450>`_)
 
 
