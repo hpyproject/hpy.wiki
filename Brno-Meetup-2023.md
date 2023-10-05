@@ -1,3 +1,4 @@
 Topics:
-    * deployment model of HPy helpers
-    * calling conventions with module state
+
+* deployment model of HPy helpers
+* calling conventions with module state
