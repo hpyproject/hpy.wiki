@@ -1,0 +1,19 @@
+###########################
+Dev Call: 14 September 2023
+###########################
+
+
+Present
+-------
+TBD
+
+
+Agenda
+------
+
+* HPy Meetup / CPython core dev sprint in Brno
+* HPy 0.9 released 🥳 
+
+
+CPython core dev sprint C API summit
+------------------------------------
