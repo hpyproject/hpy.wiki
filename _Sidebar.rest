@@ -3,6 +3,7 @@
 
 `Dev Call Minutes <./dev-calls>`_
 -------------------------------------------
+* `7 December 2023 <./dev-call-20231207>`_
 * `9 November 2023 <./dev-call-20231109>`_
 * `5 October 2023 <./dev-call-20231005>`_
 * `14 September 2023 <./dev-call-20230914>`_
