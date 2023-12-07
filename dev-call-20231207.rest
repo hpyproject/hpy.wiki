@@ -18,7 +18,7 @@ NumPy/HPy
   * On CPython, we plan to use the array in future to make them subinterpreter aware
   * Anyway, we should enforce the contract in debug mode https://github.com/hpyproject/hpy/issues/462.
 
-* Simon thinks that there is no hurry to move to newer Python 3.12 even if Data Science packages are up to drop support for 3.10 in near future because 3.12 has so many performance problems that this won't probably happen very soon.
+* Simon thinks that there might be less hurry to move to Python 3.12 and newer than for previous releases. Python 3.12 has some performance regressions and big changes are planned for Python 3.13+ (e.g. nogil) that might take a bit longer than usual to stabilize.
 
 
 Cython/HPy
