@@ -38,7 +38,7 @@ Python C API
 ------------
 
 * Petr is working on guidelines
-* Lots of NI discussions happening; (C API working group; on particular issues for adding new API functions)
+* Lots of discussions happening a few of which are relevant to NI; (C API working group; on particular issues for adding new API functions)
 * Working group is currently discussing things that are mostly at an *internal* level. Petr will make sure that HPy people are involved in discussions about user (ext author) facing API.
 * Petr's PEP draft should hopefully be available in the next weeks.
 
