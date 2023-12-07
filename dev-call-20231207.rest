@@ -5,4 +5,53 @@ Dev Call: 12 December 2023
 
 Present
 -------
-TBD
+Matti, Florian, Stepan, Antonio, Tim, Du Toit, Petr
+
+
+NumPy/HPy
+---------
+
+* Matti noted that NumPy/HPy fork is based on a pretty out-dated NumPy versions.
+* Sebastian did a lot of refactoring in NumPy 2.0 which might help NumPy/HPy. However, upgrading the port will be a lot of work and is probably a restart of the migration effort.
+* Matti found out that the `HPyTypeSpec.globals` array is not really used in CPython nor is there any test that would use it.
+
+  * On CPython, we plan to use the array in future to make them subinterpreter aware
+  * Anyway, we should enforce the contract in debug mode https://github.com/hpyproject/hpy/issues/462.
+
+* Simon thinks that there is no hurry to move to newer Python 3.12 even if Data Science packages are up to drop support for 3.10 in near future because 3.12 has so many performance problems that this won't probably happen very soon.
+
+
+Cython/HPy
+----------
+
+* Du Toit is currently working on making cythonized classes work
+* The internship is moving towards its end so Du Toit is concentrating 
+* The goal is, ofc, to open a PR in the end
+* Du Toit will still work on Cython/HPy after the internship ended. He plans to work on ``cdef`` classes.
+* Cython benchmarks
+
+  * Matti suggests to use regular Python benchmarks (pyperformance) and cythonize them
+  * Also, if possible we could try to run lxml benchmarks
+
+
+Python C API
+------------
+
+* Petr is working on guidelines
+* Lots of NI discussions happening; (C API working group; on particular issues for adding new API functions)
+* Working group is currently discussing things that are mostly at an *internal* level. Petr will make sure that HPy people are involved in discussions about user (ext author) facing API.
+* Petr's PEP draft should hopefully be available in the next weeks.
+
+
+C API Conference Workshop
+-------------------------
+
+* We should create a list of people we think are interested and ask them
+* Once we know who is interested, we need to decide what's the best venue (eg. PyCon US or EuroPython, etc.)
+* Then, try to propose a workshop there.
+
+
+Misc
+----
+
+* Simon brought up that HPy people may do another Winter sprint the Italian Alps.
