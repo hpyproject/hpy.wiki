@@ -5,7 +5,7 @@ Dev Call: 12 December 2023
 
 Present
 -------
-Matti, Florian, Stepan, Antonio, Tim, Du Toit, Petr
+Matti, Florian, Stepan, Antonio, Tim, Du Toit, Petr, Simon
 
 
 NumPy/HPy
