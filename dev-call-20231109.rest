@@ -49,9 +49,7 @@ Python NI
 
 * Antonio had the idea to do a C API summit at some popular conference (PyCon US or EuroPython)
 
-  * Let's
-
-*  
+  * Let's ask some people that we think would be interested in such a summit; maybe also ask on some mailing list with good reachability 
 
 HPy 0.9 on PyPy
 ---------------
