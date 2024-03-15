@@ -1,0 +1,21 @@
+######################
+Dev Call: 7 March 2024
+######################
+
+
+Present
+-------
+Petr, Du Toit, Matti, Florian, Tim, Simon
+
+
+Cython/HPy
+----------
+
+* Du Toit was mostly writing his thesis
+* Next, he will start to work on cdef class
+* Gather more benchmarks (preferably from popular packages), run them and hopefully show benefits
+
+Misc
+----
+
+* Simon pointed out that we should decide on open HPy PRs if we want to merge or reject them
