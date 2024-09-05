@@ -3,6 +3,7 @@
 
 `Dev Call Minutes <./dev-calls>`_
 -------------------------------------------
+* `5 September 2024 <./dev-call-20240905>`_
 * `4 April 2024 <./dev-call-20240404>`_
 * `7 March 2024 <./dev-call-20240307>`_
 * `1 February 2024 <./dev-call-20240201>`_
